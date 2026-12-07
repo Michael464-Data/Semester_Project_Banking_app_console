@@ -7,6 +7,7 @@ import util.BankException;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 
 public class LoginFrame extends JFrame {
     private final AuthService auth = new AuthService();
@@ -15,9 +16,13 @@ public class LoginFrame extends JFrame {
     private final JTextField usernameField = new JTextField();
     private final JPasswordField pinField = new JPasswordField();
 
+
     public LoginFrame() {
         setTitle("Banking App");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+        // Remove the default Java icon
+        setIconImage(new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB));
 
         JPanel root = new JPanel(new GridLayout(1, 2));
         root.add(buildBrandPanel());
